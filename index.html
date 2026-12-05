@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuestra Boda — Neidy & Yaly</title>
+
+  <meta property="og:title" content="Nuestra Boda — Neidy & Yaly" />
+  <meta property="og:description" content="Tenemos el honor de invitarte a celebrar nuestra boda este 26 de Diciembre. Toca para abrir tu invitación." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="diseno.css?v=5" />
+</head>
+<body>
+
+  <!-- DESTELLOS DORADOS FLOTANTES -->
+  <div id="particulas"></div>
+
+  <!-- AUDIO DE FONDO -->
+  <audio id="audio-boda" loop preload="auto">
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- BOTÓN FLOTANTE DE MÚSICA -->
+  <button id="btn-musica" title="Pausar / Reproducir música" aria-label="Pausar o reproducir música" onclick="toggleMusica()"><span class="barras" aria-hidden="true"><i></i><i></i><i></i></span><span id="txt-musica">Música</span></button>
+
+  <!-- FLECHA: INVITA A DESLIZAR HACIA ABAJO -->
+  <button id="flecha-bajar" type="button" aria-label="Deslizar hacia abajo" onclick="bajarSeccion()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+
+  <!-- ================= PANTALLA 1: SOBRE 3D REALISTA ================= -->
+  <div id="pantalla-sobre">
+    <div class="encabezado-sobre" id="encabezado-sobre">
+      <span class="adorno-linea">✦ — ❖ — ✦</span>
+      <p class="subtitulo-top">Nos Casamos</p>
+      <h1 class="texto-bienvenida" id="titulo-sobre">Neidy & Yaly</h1>
+    </div>
+
+    <div class="escena-3d">
+      <div class="sv" id="sobre" role="button" tabindex="0" aria-label="Abrir la invitación" onclick="abrirInvitacion()">
+        <div class="sv-sombra"></div>
+        <div class="sv-forro"></div>
+        <div class="sv-f sv-izq"><i></i></div>
+        <div class="sv-f sv-der"><i></i></div>
+        <div class="sv-f sv-inf"><i></i></div>
+        <div class="sv-solapa">
+          <div class="sv-cara sv-fuera"><i></i></div>
+          <div class="sv-cara sv-dentro"><i></i></div>
+        </div>
+        <div class="sv-sello"><span id="iniciales-sello">N &amp; Y</span></div>
+      </div>
+    </div>
+
+    <p class="indicacion-tocar" id="indicacion-tocar">Toca el sello para abrir</p>
+  </div>
+
+  <!-- ================= PANTALLA 2: INVITACIÓN COMPLETA ================= -->
+  <main id="contenido-invitacion">
+
+    <section class="panel invitacion revelar">
+      <picture>
+        <source media="(min-aspect-ratio: 3/5)" srcset="invitacion-ancha.jpg?v=3" />
+        <img src="invitacion.jpg?v=3" alt="Invitación de boda de Neidy y Yaly" />
+      </picture>
+    </section>
+
+    <section class="panel portada revelar">
+      <p class="saludo">Nos casamos</p>
+      <h1 class="nombres"><span id="nombre1">Neidy</span><span class="amp">&amp;</span><span id="nombre2">Yaly</span></h1>
+      <p class="fecha" id="fecha-portada">26 · 12 · 2026</p>
+      <p class="fecha-dia" id="dia-portada">Sábado</p>
+      <div class="fotos-novios" id="fotos-novios" hidden></div>
+    </section>
+
+    <section class="panel claro revelar">
+      <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
+      <h2>Falta muy poco</h2>
+      <p class="bajada" id="fecha-larga">Sábado 26 de diciembre de 2026</p>
+      <div class="contador-grid">
+        <div class="contador-caja"><span class="contador-numero" id="dias">00</span><span class="contador-etiqueta">días</span></div>
+        <div class="contador-caja"><span class="contador-numero" id="horas">00</span><span class="contador-etiqueta">horas</span></div>
+        <div class="contador-caja"><span class="contador-numero" id="minutos">00</span><span class="contador-etiqueta">minutos</span></div>
+        <div class="contador-caja"><span class="contador-numero" id="segundos">00</span><span class="contador-etiqueta">segundos</span></div>
+      </div>
+    </section>
+
+    <section class="panel revelar">
+      <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
+      <h2>Dónde será</h2>
+      <p class="dato-hora" id="hora-evento">6:30 pm</p>
+      <p class="dato-lugar"><strong id="lugar-nombre">Salón Evento de Cris</strong><span id="lugar-dir">Calle Wallter Palma</span></p>
+      <a id="link-mapa" href="#" target="_blank" rel="noopener" class="btn-dorado">Abrir en Google Maps</a>
+    </section>
+
+    <section class="panel claro revelar" id="seccion-programa" hidden>
+      <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
+      <h2>Programa</h2>
+      <ul class="linea-tiempo" id="lista-programa"></ul>
+    </section>
+
+    <section class="panel pino revelar" id="seccion-vestimenta" hidden>
+      <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
+      <h2>Vestimenta</h2>
+      <p class="bajada" id="texto-vestimenta"></p>
+      <div class="paleta" id="paleta-vestimenta"></div>
+    </section>
+
+    <section class="panel claro revelar" id="seccion-historia">
+      <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
+      <h2>Nuestra historia</h2>
+      <p class="bajada">Algunos de los momentos que nos trajeron hasta aquí.</p>
+      <div class="slider" id="slider" role="region" aria-roledescription="carrusel" aria-label="Fotos de Neidy y Yaly">
+        <div class="slider-pista">
+          <img class="slide activa" src="p1.jpg" alt="Neidy y Yaly frente a la ciudad al caer la tarde" />
+          <img class="slide" src="p2.jpg" alt="Neidy y Yaly abrazados al atardecer" loading="lazy" />
+          <img class="slide" src="p3.jpg" alt="Neidy y Yaly en una terraza junto al agua" loading="lazy" />
+          <img class="slide" src="p4.jpg" alt="Neidy y Yaly parqued" loading="lazy" />
+        </div>
+        <div class="slider-puntos" id="slider-puntos"></div>
+      </div>
+    </section>
+
+    <section class="panel revelar" id="rsvp">
+      <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
+      <h2>Confirma tu asistencia</h2>
+      <p class="bajada">Cuéntanos quiénes vendrán para tener todo listo.</p>
+
+      <div class="guia-registro">
+        <p class="guia-titulo">Cómo registrarte</p>
+        <ol class="guia-pasos">
+          <li>Indica si asistirán y cuántas personas van en total.</li>
+          <li>Escribe el nombre completo de cada asistente (la casilla 1 es la tuya).</li>
+          <li>Presiona <strong>Enviar confirmación</strong>.</li>
+        </ol>
+      </div>
+
+      <form id="form-rsvp" onsubmit="enviarConfirmacion(event)">
+        <div class="form-grupo">
+          <label for="asistencia">¿Nos acompañarán? *</label>
+          <select id="asistencia" class="form-control" onchange="actualizarFormulario()" required>
+            <option value="Sí, asistiremos con mucho gusto">Sí, asistiremos con mucho gusto</option>
+            <option value="Lamentablemente no podremos asistir">Lamentablemente no podremos asistir</option>
+          </select>
+        </div>
+
+        <div class="form-grupo" id="bloque-cantidad">
+          <label for="cantidad">¿Cuántas personas asistirán en total? *</label>
+          <select id="cantidad" class="form-control" onchange="generarCasillasNombres()">
+            <option value="1">1 persona</option>
+            <option value="2">2 personas</option>
+            <option value="3">3 personas</option>
+            <option value="4">4 personas</option>
+            <option value="5">5 personas</option>
+            <option value="6">6 personas</option>
+            <option value="7">7 personas</option>
+            <option value="8">8 personas</option>
+            <option value="9">9 personas</option>
+            <option value="10">10 personas</option>
+          </select>
+        </div>
+
+        <div class="lista-nombres-dinamicos">
+          <p id="titulo-nombres">Escribe el nombre completo de cada asistente:</p>
+          <div id="contenedor-nombres"></div>
+        </div>
+
+        <div class="form-grupo">
+          <label for="mensaje">Mensaje para Neidy y Yaly (opcional)</label>
+          <textarea id="mensaje" rows="2" class="form-control" placeholder="¡Muchas felicidades en esta nueva etapa!"></textarea>
+        </div>
+
+        <button type="submit" class="btn-dorado">Enviar confirmación</button>
+        <p id="estado-envio" class="estado-envio" role="status"></p>
+      </form>
+    </section>
+
+    <section class="panel cierre revelar">
+      <p>Los esperamos</p>
+      <small id="firma-cierre">Neidy &amp; Yaly</small>
+    </section>
+
+  </main>
+
+  <script src="script.js?v=5"></script>
+</body>
+</html>
