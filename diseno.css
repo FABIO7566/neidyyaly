@@ -784,3 +784,26 @@ body { font-family: var(--sans); background: #08180F; }
 .v6 .fl-b { width: 52%; right: -16%; top: -104px; }
 .v6 .fl-c { width: 26%; left: 38%;   top: -44px; }
 #seccion-historia { padding-top: 160px; }
+
+
+/* =========================================================================
+   MÓVIL — evita el ensanchado lateral causado por las flores que sobresalen
+   ========================================================================= */
+html { overflow-x: clip; max-width: 100%; }
+body { overflow-x: clip; max-width: 100%; }
+#contenido-invitacion { overflow-x: clip; }
+
+/* Sobre en pantallas pequeñas: que quepa todo sin cortarse */
+.texto-bienvenida { font-size: min(3.5rem, 13.5vw); }
+@media (max-height: 700px) {
+  #pantalla-sobre { padding: 12px; }
+  .texto-bienvenida { font-size: min(2.9rem, 13vw, 8.5vh); }
+  .encabezado-sobre { margin-bottom: 8px; }
+  .sv { --w: min(290px, 74vw, 34vh); margin-top: 4px; }
+  .indicacion-tocar { margin-top: 24px; font-size: .72rem; letter-spacing: .16em; }
+}
+
+/* Formulario en pantallas muy angostas: que el texto de las listas no se corte */
+@media (max-width: 340px) {
+  .form-control, select { font-size: .88rem; }
+}
