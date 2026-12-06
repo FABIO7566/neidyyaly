@@ -7,7 +7,7 @@ const CONFIG = {
   fechaBoda: "2026-12-26T18:30:00",
   telefonoWhatsApp: "59170000000",
   // Pega aquí la URL de tu Apps Script (ver instrucciones). Si lo dejas vacío, se usa WhatsApp.
-  urlPlanilla: "https://script.google.com/macros/s/AKfycbzus1-BZB5TkZyyPJKZKYVnqC9RE5lBzgNS1zfUcwZerTaqx9f8pC02ofVHoHZyi7pt/exec",
+  urlPlanilla: "https://script.google.com/macros/s/AKfycbx9rvCmIhfFKOGw3mzg0COh2Uj6s8OlJMidVehSWADIzD1GGPrAeMMV2fEfkAPXI5Cu/exec",
   enlaceGoogleMaps: "https://maps.app.goo.gl/QMJo4EV195J2XD7L7",
   // Fotos de los novios (van en marcos de arco debajo de la portada).
   // Copia las fotos a esta carpeta y escribe sus nombres. Ejemplo: ["foto1.jpg", "foto2.jpg"]
@@ -64,17 +64,24 @@ document.getElementById("link-mapa").href = CONFIG.enlaceGoogleMaps;
   }
 }
 
-// Partículas doradas flotantes
+// Pétalos y hojas de otoño que caen
 const contenedorParticulas = document.getElementById("particulas");
-for (let i = 0; i < 14; i++) {
+const petalos = ["f-petalo-oro", "f-petalo-oro", "f-petalo-crema", "f-petalo-rosa"];
+const hojas = ["f-hoja-naranja", "f-hoja-roja", "f-hoja-mostaza", "f-hoja-marron"];
+for (let i = 0; i < 22; i++) {
   const p = document.createElement("div");
-  p.className = "destello";
-  const tam = Math.random() * 6 + 3;
+  const esHoja = i % 5 < 2;                      // ~40% hojas, ~60% pétalos
+  const lista = esHoja ? hojas : petalos;
+  const forma = lista[Math.floor(Math.random() * lista.length)];
+  p.className = `destello ${forma}`;
+  const tam = esHoja ? Math.random() * 12 + 28 : Math.random() * 10 + 15;   // hojas más grandes
   p.style.width = `${tam}px`;
   p.style.height = `${tam}px`;
   p.style.left = `${Math.random() * 100}vw`;
-  p.style.animationDuration = `${Math.random() * 7 + 6}s`;
-  p.style.animationDelay = `${Math.random() * 5}s`;
+  p.style.animationDuration = `${Math.random() * 8 + 11}s`;
+  p.style.animationDelay = `${Math.random() * 10}s`;
+  p.style.setProperty("--giro", `${(Math.random() < .5 ? -1 : 1) * (Math.random() * 240 + 140)}deg`);
+  p.style.setProperty("--vaiven", `${Math.random() * 45 + 20}px`);
   contenedorParticulas.appendChild(p);
 }
 
@@ -231,6 +238,34 @@ function enviarPorWhatsApp(d) {
   window.open(`https://wa.me/${CONFIG.telefonoWhatsApp}?text=${encodeURIComponent(t)}`, "_blank");
 }
 
+// Ventana flotante de agradecimiento
+function mostrarGracias(asiste) {
+  const modal = document.getElementById("modal-gracias");
+  const titulo = document.getElementById("modal-titulo");
+  const texto = document.getElementById("modal-texto");
+  const cerrar = document.getElementById("modal-cerrar");
+
+  titulo.textContent = asiste ? "¡Gracias!" : "Gracias por avisarnos";
+  texto.textContent = asiste
+    ? "Tu confirmación fue registrada. ¡Te esperamos!"
+    : "Te vamos a extrañar.";
+
+  modal.hidden = false;
+  requestAnimationFrame(() => modal.classList.add("visible"));
+  cerrar.focus();
+
+  function cerrarModal() {
+    modal.classList.remove("visible");
+    setTimeout(() => { modal.hidden = true; }, 300);
+    document.removeEventListener("keydown", alTeclear);
+  }
+  function alTeclear(ev) { if (ev.key === "Escape") cerrarModal(); }
+
+  cerrar.onclick = cerrarModal;
+  modal.onclick = (ev) => { if (ev.target === modal) cerrarModal(); };
+  document.addEventListener("keydown", alTeclear);
+}
+
 async function enviarConfirmacion(e) {
   e.preventDefault();
   const d = recolectarDatos();
@@ -256,10 +291,7 @@ async function enviarConfirmacion(e) {
     });
     document.getElementById("form-rsvp").reset();
     actualizarFormulario();
-    estado.classList.add("ok");
-    estado.textContent = d.asiste
-      ? "¡Gracias! Tu confirmación fue registrada. ¡Te esperamos!"
-      : "Gracias por avisarnos. Te vamos a extrañar";
+    mostrarGracias(d.asiste);
   } catch (err) {
     estado.classList.add("error");
     estado.textContent = "No se pudo enviar. Revisa tu internet e inténtalo de nuevo.";

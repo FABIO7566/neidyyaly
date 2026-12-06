@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css?v=3" />
-  <link rel="stylesheet" href="diseno.css?v=5" />
+  <link rel="stylesheet" href="diseno.css?v=19" />
 </head>
 <body>
 
@@ -67,7 +67,13 @@
       </picture>
     </section>
 
-    <section class="panel portada revelar">
+    <div class="flores v5" aria-hidden="true">
+      <img class="fl fl-a" src="flores/rosas-helechos.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-b" src="flores/rosas-blancas.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-c" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+
+    <section class="panel antes-flores portada revelar">
       <p class="saludo">Nos casamos</p>
       <h1 class="nombres"><span id="nombre1">Neidy</span><span class="amp">&amp;</span><span id="nombre2">Yaly</span></h1>
       <p class="fecha" id="fecha-portada">26 · 12 · 2026</p>
@@ -75,7 +81,13 @@
       <div class="fotos-novios" id="fotos-novios" hidden></div>
     </section>
 
-    <section class="panel claro revelar">
+    <div class="flores v1" aria-hidden="true">
+      <img class="fl fl-a" src="flores/rosas-helechos.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-b" src="flores/rosas-blancas.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-c" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+
+    <section class="panel antes-flores claro revelar">
       <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
       <h2>Falta muy poco</h2>
       <p class="bajada" id="fecha-larga">Sábado 26 de diciembre de 2026</p>
@@ -87,7 +99,12 @@
       </div>
     </section>
 
-    <section class="panel revelar">
+    <div class="flores v2" aria-hidden="true">
+      <img class="fl fl-a" src="flores/ramo-cascada.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-b" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+
+    <section class="panel antes-flores revelar">
       <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
       <h2>Dónde será</h2>
       <p class="dato-hora" id="hora-evento">6:30 pm</p>
@@ -108,10 +125,17 @@
       <div class="paleta" id="paleta-vestimenta"></div>
     </section>
 
-    <section class="panel claro revelar" id="seccion-historia">
+    <div class="flores v6" aria-hidden="true">
+      <img class="fl fl-a" src="flores/rosas-blancas.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-b" src="flores/rosas-helechos.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-c" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+
+    <section class="panel antes-flores claro revelar" id="seccion-historia">
       <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
       <h2>Nuestra historia</h2>
       <p class="bajada">Algunos de los momentos que nos trajeron hasta aquí.</p>
+      <div class="slider-sombra">
       <div class="slider" id="slider" role="region" aria-roledescription="carrusel" aria-label="Fotos de Neidy y Yaly">
         <div class="slider-pista">
           <img class="slide activa" src="p1.jpg" alt="Neidy y Yaly frente a la ciudad al caer la tarde" />
@@ -124,9 +148,16 @@
         </div>
         <div class="slider-puntos" id="slider-puntos"></div>
       </div>
+      </div>
     </section>
 
-    <section class="panel revelar" id="rsvp">
+    <div class="flores v3" aria-hidden="true">
+      <img class="fl fl-a" src="flores/rosas-helechos.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-b" src="flores/rosas-blancas.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-c" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+
+    <section class="panel antes-flores revelar" id="rsvp">
       <svg class="rama" viewBox="0 0 96 14" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M2 7h34M60 7h34"/><path d="M48 12c-4-3-4-8 0-10 4 2 4 7 0 10Z"/><path d="M40 9c-3 0-5-2-5-4 3 0 5 2 5 4ZM56 9c3 0 5-2 5-4-3 0-5 2-5 4Z"/></svg>
       <h2>Confirma tu asistencia</h2>
       <p class="bajada">Cuéntanos quiénes vendrán para tener todo listo.</p>
@@ -180,6 +211,10 @@
       </form>
     </section>
 
+    <div class="flores v4" aria-hidden="true">
+      <img class="fl fl-b" src="flores/ramo-cascada.webp" alt="" loading="lazy" decoding="async" />
+    </div>
+
     <section class="panel cierre revelar">
       <p>Los esperamos</p>
       <small id="firma-cierre">Neidy &amp; Yaly</small>
@@ -187,6 +222,18 @@
 
   </main>
 
-  <script src="script.js?v=5"></script>
+  <!-- VENTANA FLOTANTE DE CONFIRMACIÓN -->
+  <div id="modal-gracias" class="modal-gracias" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-caja">
+      <div class="modal-icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <h3 id="modal-titulo">¡Gracias!</h3>
+      <p id="modal-texto"></p>
+      <button type="button" class="btn-dorado" id="modal-cerrar">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=12"></script>
 </body>
 </html>
