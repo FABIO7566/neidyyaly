@@ -95,7 +95,7 @@ body {
   inset: 0;
   background-image:
     radial-gradient(circle at center, rgba(20, 28, 24, 0.35) 0%, rgba(12, 18, 15, 0.72) 100%),
-    url("fondo.jpg");
+    url("fondo.webp");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

@@ -11,7 +11,7 @@ const CONFIG = {
   enlaceGoogleMaps: "https://maps.app.goo.gl/QMJo4EV195J2XD7L7",
   // Fotos de los novios (van en marcos de arco debajo de la portada).
   // Copia las fotos a esta carpeta y escribe sus nombres. Ejemplo: ["foto1.jpg", "foto2.jpg"]
-  fotos: ["foto1.jpg"],
+  fotos: ["foto1.webp"],
   lugar: { nombre: "Salón Evento de Cris", direccion: "Calle Wallter Palma" },
 
   // OPCIONAL — Programa del día. Si lo dejas vacío, la sección no aparece.
@@ -48,7 +48,7 @@ document.getElementById("link-mapa").href = CONFIG.enlaceGoogleMaps;
   if (CONFIG.fotos.length) {
     const cont = document.getElementById("fotos-novios");
     cont.innerHTML = CONFIG.fotos
-      .map((f, i) => `<div class="arco"><img src="${f}" alt="Foto de ${CONFIG.novios} ${i + 1}" loading="lazy" /></div>`).join("");
+      .map((f, i) => `<div class="arco"><img data-src="${f}" alt="Foto de ${CONFIG.novios} ${i + 1}" decoding="async" /></div>`).join("");
     cont.hidden = false;
   }
   if (CONFIG.programa.length) {
@@ -64,11 +64,66 @@ document.getElementById("link-mapa").href = CONFIG.enlaceGoogleMaps;
   }
 }
 
-// Pétalos y hojas de otoño que caen
+// ---------------------------------------------------------------------
+// Adaptación al teléfono y a la señal: en equipos modestos, con poca señal
+// (2G / ahorro de datos) o con "reducir movimiento" se aligera la página.
+// ---------------------------------------------------------------------
+const conexion = navigator.connection || {};
+const reducirMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const redLenta = !!conexion.saveData || /(^|-)2g$/.test(conexion.effectiveType || "");
+const equipoModesto = (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+                      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 3);
+if (reducirMov || redLenta || equipoModesto) document.documentElement.classList.add("ligero");
+
+// Carga de imágenes bajo demanda: ninguna foto compite con el sobre y la portada
+function cargarImg(img) {
+  const decodificar = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+  const src = img.dataset.src;
+  if (!src) {
+    if (img.complete && img.naturalWidth) return decodificar();
+    return img.__carga || Promise.resolve();
+  }
+  delete img.dataset.src;
+  img.__carga = new Promise(res => {
+    img.addEventListener("load", () => res(decodificar()), { once: true });
+    img.addEventListener("error", () => res(), { once: true });
+  });
+  img.src = src;
+  return img.__carga;
+}
+
+let cargaIniciada = false;
+function iniciarCargaProgresiva() {
+  if (cargaIniciada) return;
+  cargaIniciada = true;
+  const pendientes = Array.from(document.querySelectorAll("img[data-src]"));
+  // 1) lo que la persona está por ver (con margen para que ya esté lista)
+  const vigia = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { vigia.unobserve(e.target); cargarImg(e.target); }
+  }), { rootMargin: "900px 0px" });
+  pendientes.forEach(i => vigia.observe(i));
+  // 2) en segundo plano, una por una y por orden (no satura una señal débil)
+  if (!redLenta) {
+    (async () => {
+      await new Promise(r => setTimeout(r, 1500));
+      for (const img of pendientes) { if (img.dataset.src) await cargarImg(img); }
+    })();
+  }
+  // 3) las flores solo se mecen mientras se ven (ahorra batería y procesador)
+  const flores = document.querySelectorAll(".flores");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("en-vista", e.isIntersecting)),
+                                        { rootMargin: "80px 0px" });
+    flores.forEach(f => io.observe(f));
+  }
+}
+
+// Pétalos y hojas de otoño que caen (menos en teléfonos y equipos modestos)
 const contenedorParticulas = document.getElementById("particulas");
 const petalos = ["f-petalo-oro", "f-petalo-oro", "f-petalo-crema", "f-petalo-rosa"];
 const hojas = ["f-hoja-naranja", "f-hoja-roja", "f-hoja-mostaza", "f-hoja-marron"];
-for (let i = 0; i < 22; i++) {
+const numParticulas = (reducirMov || redLenta) ? 0 : equipoModesto ? 6 : (window.innerWidth <= 600 ? 10 : 18);
+for (let i = 0; i < numParticulas; i++) {
   const p = document.createElement("div");
   const esHoja = i % 5 < 2;                      // ~40% hojas, ~60% pétalos
   const lista = esHoja ? hojas : petalos;
@@ -128,20 +183,28 @@ function abrirInvitacion() {
   // 2. Activar secuencia 3D (rompe sello -> abre solapa -> sale tarjeta)
   sobre.classList.add("abierto");
 
-  audio.play().then(() => {
-    musicaActiva = true;
-    btnMusica.style.display = "flex";
-    btnMusica.classList.add("girando");
-  }).catch(() => {});
+  // El botón de música aparece de inmediato (aunque la señal sea lenta y el audio tarde en arrancar)
+  btnMusica.style.display = "flex";
+  audio.play().catch(() => {});
+
+  // Desde aquí se cargan, poco a poco, las fotos y flores del resto de la página
+  iniciarCargaProgresiva();
 
   // 3. Dar tiempo para ver salir la tarjeta y pasar suavemente a la invitación
   setTimeout(() => {
-    document.getElementById("pantalla-sobre").classList.add("oculto");
+    const pantalla = document.getElementById("pantalla-sobre");
+    pantalla.classList.add("oculto");
     document.getElementById("contenido-invitacion").classList.add("visible");
     activarAnimacionScroll();
     mostrarFlecha();
+    // Cuando termina el desvanecido, el sobre se retira por completo (deja de consumir procesador)
+    setTimeout(() => { pantalla.style.display = "none"; }, 1200);
   }, 1900);
 }
+
+// El estado del botón sigue al audio real (si tarda en cargar, no se queda "girando" en falso)
+audio.addEventListener("playing", () => { musicaActiva = true; btnMusica.classList.add("girando"); });
+audio.addEventListener("pause", () => { musicaActiva = false; btnMusica.classList.remove("girando"); });
 
 // Flecha que invita a deslizar hacia abajo
 const flechaBajar = document.getElementById("flecha-bajar");
@@ -159,14 +222,10 @@ function bajarSeccion() {
 }
 
 function toggleMusica() {
-  if (musicaActiva) {
+  if (musicaActiva || !audio.paused) {
     audio.pause();
-    btnMusica.classList.remove("girando");
-    musicaActiva = false;
   } else {
-    audio.play();
-    btnMusica.classList.add("girando");
-    musicaActiva = true;
+    audio.play().catch(() => {});
   }
 }
 
@@ -306,38 +365,72 @@ async function enviarConfirmacion(e) {
   const slides = Array.from(slider.querySelectorAll(".slide"));
   const puntos = document.getElementById("slider-puntos");
   const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let actual = 0, timer = null;
+  let actual = 0, timer = null, destino = 0, visible = false;
+
+  // Las fotos se decodifican fuera del hilo principal (evita tirones al cambiar)
+  slides.forEach(s => { s.decoding = "async"; });
 
   slides.forEach((_, i) => {
     const b = document.createElement("button");
     b.type = "button";
     b.setAttribute("aria-label", `Ver foto ${i + 1}`);
-    b.addEventListener("click", () => { ir(i); reiniciar(); });
+    b.addEventListener("click", () => { irA(i); reiniciar(); });
     puntos.appendChild(b);
   });
+
+  // Devuelve una promesa que se cumple cuando la foto ya está descargada y decodificada
+  function listo(i) {
+    return cargarImg(slides[(i + slides.length) % slides.length]);
+  }
 
   function ir(n) {
     actual = (n + slides.length) % slides.length;
     slides.forEach((s, i) => s.classList.toggle("activa", i === actual));
-    Array.from(puntos.children).forEach((p, i) => p.classList.toggle("activo", i === actual));
+    Array.from(puntos.children).forEach((p, i) => {
+      p.classList.toggle("activo", i === actual);
+      if (i === actual) p.setAttribute("aria-current", "true"); else p.removeAttribute("aria-current");
+    });
+    if (visible) { listo(actual + 1); listo(actual - 1); }   // deja la siguiente y la anterior listas
   }
-  function iniciar() { if (!reducir) timer = setInterval(() => ir(actual + 1), 2800); }
+  // Cambia de foto solo cuando la nueva ya está lista: nunca se ve un hueco o un salto
+  function irA(n) {
+    destino = (n + slides.length) % slides.length;
+    const pedido = destino;
+    listo(pedido).then(() => { if (pedido === destino) ir(pedido); });
+  }
+  function iniciar() {
+    clearInterval(timer);
+    if (!reducir && visible) timer = setInterval(() => irA(destino + 1), 4000);
+  }
   function parar() { clearInterval(timer); }
   function reiniciar() { parar(); iniciar(); }
 
-  // Deslizar con el dedo
+  // Deslizar con el dedo o el mouse
   let x0 = null;
-  slider.addEventListener("pointerdown", e => { x0 = e.clientX; parar(); });
+  slider.addEventListener("pointerdown", e => {
+    x0 = e.clientX; parar();
+    try { slider.setPointerCapture(e.pointerId); } catch (_) {}   // el gesto no se pierde si el puntero sale del slider
+  });
   slider.addEventListener("pointerup", e => {
-    if (x0 !== null && Math.abs(e.clientX - x0) > 40) ir(actual + (e.clientX < x0 ? 1 : -1));
+    if (x0 !== null && Math.abs(e.clientX - x0) > 40) irA(destino + (e.clientX < x0 ? 1 : -1));
     x0 = null; iniciar();
   });
   slider.addEventListener("pointercancel", () => { x0 = null; iniciar(); });
-  slider.addEventListener("mouseenter", parar);
-  slider.addEventListener("mouseleave", () => { if (x0 === null) reiniciar(); });
+  // Pausa al pasar el mouse SOLO con mouse real: en el celular un toque dispara
+  // mouseenter "falso" y el carrusel se quedaba detenido para siempre.
+  slider.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") parar(); });
+  slider.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && x0 === null) reiniciar(); });
 
   ir(0);
-  iniciar();
+  // Solo corre (y descarga fotos) mientras el carrusel está en pantalla
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(es => {
+      visible = es[0].isIntersecting;
+      if (visible) { listo(actual).then(() => listo(actual + 1)); iniciar(); } else { parar(); }
+    }, { threshold: 0.2 }).observe(slider);
+  } else {
+    visible = true; listo(0); iniciar();
+  }
 })();
 
 // Abrir el sobre también con teclado (Enter o espacio)

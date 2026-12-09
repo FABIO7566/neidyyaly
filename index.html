@@ -7,13 +7,27 @@
 
   <meta property="og:title" content="Nuestra Boda — Neidy & Yaly" />
   <meta property="og:description" content="Tenemos el honor de invitarte a celebrar nuestra boda este 26 de Diciembre. Toca para abrir tu invitación." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <!-- IMPORTANTE: cambia TU-USUARIO y TU-REPO por los tuyos (la dirección completa de GitHub Pages) -->
+  <meta property="og:url" content="https://TU-USUARIO.github.io/TU-REPO/" />
+  <meta property="og:image" content="https://TU-USUARIO.github.io/TU-REPO/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="678" />
+  <meta name="twitter:card" content="summary_large_image" />
 
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a1d13" />
+  <!-- Lo más importante primero: el fondo del sobre se pide con prioridad alta -->
+  <link rel="preload" as="image" href="fondo.webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Fuentes sin bloquear la página: si la señal es débil se ve primero con letra de reemplazo -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:wght@400;600&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&family=Playfair+Display:wght@400;600&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="styles.css?v=3" />
-  <link rel="stylesheet" href="diseno.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="diseno.css?v=20" />
 </head>
 <body>
 
@@ -21,7 +35,7 @@
   <div id="particulas"></div>
 
   <!-- AUDIO DE FONDO -->
-  <audio id="audio-boda" loop preload="auto">
+  <audio id="audio-boda" loop preload="none">
     <source src="musica.mp3" type="audio/mpeg">
   </audio>
 
@@ -61,16 +75,13 @@
   <main id="contenido-invitacion">
 
     <section class="panel invitacion revelar">
-      <picture>
-        <source media="(min-aspect-ratio: 3/5)" srcset="invitacion-ancha.jpg?v=3" />
-        <img src="invitacion.jpg?v=3" alt="Invitación de boda de Neidy y Yaly" />
-      </picture>
+      <img src="invitacion.webp" width="1080" height="1920" decoding="async" fetchpriority="high" alt="Invitación de boda de Neidy y Yaly" />
     </section>
 
     <div class="flores v5" aria-hidden="true">
-      <img class="fl fl-a" src="flores/rosas-helechos.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-b" src="flores/rosas-blancas.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-c" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-a" data-src="flores/rosas-helechos.webp" alt="" decoding="async" />
+      <img class="fl fl-b" data-src="flores/rosas-blancas.webp" alt="" decoding="async" />
+      <img class="fl fl-c" data-src="flores/rosas-esmeralda.webp" alt="" decoding="async" />
     </div>
 
     <section class="panel antes-flores portada revelar">
@@ -82,9 +93,9 @@
     </section>
 
     <div class="flores v1" aria-hidden="true">
-      <img class="fl fl-a" src="flores/rosas-helechos.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-b" src="flores/rosas-blancas.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-c" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-a" data-src="flores/rosas-helechos.webp" alt="" decoding="async" />
+      <img class="fl fl-b" data-src="flores/rosas-blancas.webp" alt="" decoding="async" />
+      <img class="fl fl-c" data-src="flores/rosas-esmeralda.webp" alt="" decoding="async" />
     </div>
 
     <section class="panel antes-flores claro revelar">
@@ -100,8 +111,8 @@
     </section>
 
     <div class="flores v2" aria-hidden="true">
-      <img class="fl fl-a" src="flores/ramo-cascada.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-b" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-a" data-src="flores/ramo-cascada.webp" alt="" decoding="async" />
+      <img class="fl fl-b" data-src="flores/rosas-esmeralda.webp" alt="" decoding="async" />
     </div>
 
     <section class="panel antes-flores revelar">
@@ -126,9 +137,9 @@
     </section>
 
     <div class="flores v6" aria-hidden="true">
-      <img class="fl fl-a" src="flores/rosas-blancas.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-b" src="flores/rosas-helechos.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-c" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-a" data-src="flores/rosas-blancas.webp" alt="" decoding="async" />
+      <img class="fl fl-b" data-src="flores/rosas-helechos.webp" alt="" decoding="async" />
+      <img class="fl fl-c" data-src="flores/rosas-esmeralda.webp" alt="" decoding="async" />
     </div>
 
     <section class="panel antes-flores claro revelar" id="seccion-historia">
@@ -138,13 +149,13 @@
       <div class="slider-sombra">
       <div class="slider" id="slider" role="region" aria-roledescription="carrusel" aria-label="Fotos de Neidy y Yaly">
         <div class="slider-pista">
-          <img class="slide activa" src="p1.jpg" alt="Neidy y Yaly frente a la ciudad al caer la tarde" />
-          <img class="slide" src="p2.jpg" alt="Neidy y Yaly abrazados al atardecer" loading="lazy" />
-          <img class="slide" src="p3.jpg" alt="Neidy y Yaly en una terraza junto al agua" loading="lazy" />
-          <img class="slide" src="p4.jpg" alt="Neidy y Yaly parqued" loading="lazy" />
-          <img class="slide" src="p5.jpg" alt="Neidy y Yaly en un parque con árboles" loading="lazy" />
-          <img class="slide" src="p6.jpg" alt="Neidy y Yaly en un parque con árboles" loading="lazy" />
-          <img class="slide" src="p7.jpg" alt="Neidy y Yaly en un parque con árboles" loading="lazy" />
+          <img class="slide activa" data-src="p1.webp" alt="Neidy y Yaly frente a la ciudad al caer la tarde" />
+          <img class="slide" data-src="p2.webp" alt="Neidy y Yaly abrazados al atardecer" />
+          <img class="slide" data-src="p3.webp" alt="Neidy y Yaly en una terraza junto al agua" />
+          <img class="slide" data-src="p4.webp" alt="Neidy y Yaly abrazados junto a una puerta de madera" />
+          <img class="slide" data-src="p5.webp" alt="Neidy y Yaly en un parque con árboles" />
+          <img class="slide" data-src="p6.webp" alt="Neidy y Yaly en un selfie entre la naturaleza" />
+          <img class="slide" data-src="p7.webp" alt="Neidy y Yaly en una celebración con globos y frutas" />
         </div>
         <div class="slider-puntos" id="slider-puntos"></div>
       </div>
@@ -152,9 +163,9 @@
     </section>
 
     <div class="flores v3" aria-hidden="true">
-      <img class="fl fl-a" src="flores/rosas-helechos.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-b" src="flores/rosas-blancas.webp" alt="" loading="lazy" decoding="async" />
-      <img class="fl fl-c" src="flores/rosas-esmeralda.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-a" data-src="flores/rosas-helechos.webp" alt="" decoding="async" />
+      <img class="fl fl-b" data-src="flores/rosas-blancas.webp" alt="" decoding="async" />
+      <img class="fl fl-c" data-src="flores/rosas-esmeralda.webp" alt="" decoding="async" />
     </div>
 
     <section class="panel antes-flores revelar" id="rsvp">
@@ -212,7 +223,7 @@
     </section>
 
     <div class="flores v4" aria-hidden="true">
-      <img class="fl fl-b" src="flores/ramo-cascada.webp" alt="" loading="lazy" decoding="async" />
+      <img class="fl fl-b" data-src="flores/ramo-cascada.webp" alt="" decoding="async" />
     </div>
 
     <section class="panel cierre revelar">
@@ -234,6 +245,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>
